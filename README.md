@@ -16,7 +16,7 @@ PWA de escritorio (también funciona en móvil) para preparar **presupuestos de 
 - **Estados y cierre:** pendiente, aceptado, rechazado o anulado. **Cerrar** un presupuesto lo bloquea y conserva los valores con los que se calculó, de modo que cambiar los parámetros después no altera los ya entregados. Se puede reabrir.
 - **Clientes:** se crean y se completan solos a partir de los presupuestos. Se pueden editar, clasificar por tipo (particular, empresa, administración, comunidad de propietarios, proveedor, colaborador, otros) y fusionar duplicados.
 - **Estadísticas:** estado de los presupuestos, tasa de aceptación, importe aceptado, medio y rechazado, presupuestos y honorarios por tipo de trabajo, tipo de cliente, evolución mensual y mejores clientes. Respetan los filtros de la lista. Incluyen una **comparativa por año** y una tabla de **honorarios aceptados por tipo y año**, siempre sin IVA.
-- **Filtros y atajos:** además de texto, estado, tipo, año y fechas, hay filtro por **origen** (actual o histórico antiguo) y atajos para el año en curso, el anterior, los últimos 12 meses o todo. Al abrir la app se muestra el año más reciente con datos. El listado filtrado se puede exportar a **CSV** (con punto y coma y codificación para Excel).
+- **Filtros y atajos:** además de texto, estado, tipo, año y fechas, hay filtro por **origen** (actual o histórico antiguo) y atajos para el año en curso, el anterior, los últimos 12 meses o todo. Al abrir la app se muestra el año más reciente con datos. El listado filtrado se puede exportar a **CSV** y las estadísticas a un **informe PDF** (con o sin listado completo) (con punto y coma y codificación para Excel).
 - **Histórico antiguo:** se pueden cargar presupuestos de años anteriores (descripción, conceptos, condiciones y forma de pago). Se marcan como «histórico», están cerrados y son de consulta y estadística: su PDF ya se emitió en su día, así que la app no los regenera. Se pueden reabrir para corregir tipo, estado o datos.
 - **PDF:** logo y firma del estudio, descripción y condiciones justificadas, descuentos en rojo, forma de pago, cuenta de abono centrada, firma y espacio de aceptación, hoja de determinación del PEM si procede y pie con los datos del estudio. Márgenes de 2 cm. En la última página, al pie, un **texto legal** (protección de datos y alcance del presupuesto) en gris, editable en Ajustes.
 
@@ -42,6 +42,10 @@ En Chrome o Edge, abre la dirección y pulsa **Instalar** en la barra de direcci
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Iconos |
 
 ## Historial de versiones
+### v1.2.0 (30/12/2026)
+- **Informe PDF** desde Estadísticas: portada, resumen del periodo, evolución por meses, comparativa por años, honorarios por tipo y año, gráfico de barras de presupuestos por tipo de trabajo (aceptados, rechazados y pendientes), tipos y clientes y, opcionalmente, listado completo. Respeta los filtros activos y se guarda en la subcarpeta `Informes` de la carpeta de intercambio, o se descarga si no hay carpeta.
+- La comparativa por años muestra el porcentaje de aceptación sobre el total y sobre los presupuestos decididos.
+
 ### v1.1.0 (30/12/2026)
 - **Histórico antiguo:** importación de presupuestos de años anteriores, con marca «histórico», fichas de consulta cerradas y sin regeneración de PDF. La importación con «Añadir los que falten» conserva lo existente y no toca ajustes, catálogos ni datos del estudio.
 - **Filtro por origen** y **atajos de periodo** (año en curso, año anterior, últimos 12 meses, todo). La app abre en el año más reciente con datos.
