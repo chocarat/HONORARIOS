@@ -393,7 +393,7 @@ function pdfInforme(lista){
  const need=h=>{if(y-h<56)np(secTitle)};
  const sec=t=>{need(70);T(t.toUpperCase(),40,y,10,true,'l',rgb);y-=6;hl(40,555,y,'0.6');y-=16};
  const nota=t=>{T(t,40,y,8,false,'l','0.45 0.45 0.45');y-=14};
- const table=(cols,rows)=>{const head=()=>{rect(40,y-12,515,16,rgb);cols.forEach(c=>T(c.h,c.al==='r'?c.x+c.w:c.x,y-8,7.5,true,c.al,'1 1 1'));y-=18};need(48);head();rows.forEach((r,i)=>{if(y-12<56){np(secTitle);head()}if(i%2)rect(40,y-9,515,12,'0.96 0.96 0.96');cols.forEach((c,k)=>{const v=r.v[k];if(v==null||v==='')return;T(fit(v,c.w,8,r.b),c.al==='r'?c.x+c.w:c.x,y-6,8,r.b,c.al)});y-=12});y-=10};
+ const table=(cols,rows)=>{const head=()=>{rect(40,y-12,515,16,rgb);cols.forEach(c=>T(c.h,c.al==='r'?c.x+c.w:c.x,y-8,7.5,true,c.al,'1 1 1'));y-=18};need(48);head();rows.forEach((r,i)=>{if(y-12<56){np(secTitle);head()}if(i%2)rect(40,y-9,515,12,'0.96 0.96 0.96');cols.forEach((c,k)=>{const v=r.v[k];if(r.c&&r.c[k])rect(c.x-3,y-9,c.w+6,12,r.c[k]);if(v==null||v==='')return;T(fit(v,c.w,8,r.b),c.al==='r'?c.x+c.w:c.x,y-6,8,r.b,c.al)});y-=12});y-=10};
  const chart=(labs,s1,s2,h)=>{need(h+40);const x0=70,w=485,n=labs.length,mx=Math.max(1,...s1,...s2),g=w/n,bw=Math.min(16,g*0.4),base=y-h;
   hl(x0,555,base,'0.5');hl(x0,555,y,'0.9');T(fE(mx,0)+' €',x0-4,y-3,7,false,'r');T('0',x0-4,base-3,7,false,'r');
   const k=Math.max(1,Math.ceil(22/g));
@@ -455,8 +455,8 @@ function pdfInforme(lista){
  /* listado */
  if(lista){np('Listado de presupuestos');sec('Listado completo ('+L.length+' presupuestos)');nota('Ordenado por fecha. Importes sin IVA. Los anulados figuran pero no suman en los totales.');
   const LS=L.slice().sort((a,b)=>(a.fecha||'')<(b.fecha||'')?-1:(a.fecha||'')>(b.fecha||'')?1:String(a.ref).localeCompare(String(b.ref)));
-  table([{h:'Referencia',x:44,w:100},{h:'Fecha',x:148,w:46},{h:'Peticionario',x:198,w:130},{h:'Tipo de trabajo',x:332,w:104},{h:'Estado',x:440,w:46},{h:'Importe sin IVA',x:488,w:62,al:'r'}],
-  LS.map(p=>({v:[p.ref,fF(p.fecha),p.peticionario,p.tipo,ESTADOS[p.estado]||p.estado,fE(totales(p).sin)]})).concat([{b:true,v:['Total sin anulados','','','','',fE(R.iAct)]}]))}
+  table([{h:'Referencia',x:44,w:100},{h:'Fecha',x:148,w:46},{h:'Peticionario',x:198,w:130},{h:'Tipo de trabajo',x:332,w:104},{h:'Estado',x:442,w:42},{h:'Importe sin IVA',x:488,w:62,al:'r'}],
+  LS.map(p=>({v:[p.ref,fF(p.fecha),p.peticionario,p.tipo,ESTADOS[p.estado]||p.estado,fE(totales(p).sin)],c:{4:hex2(ECOL[p.estado]||'#ffffff')}})).concat([{b:true,v:['Total sin anulados','','','','',fE(R.iAct)]}]))}
  pages.push(o);const n=pages.length;
  const fin=pages.map((c,i)=>i===0?c:c+`BT /F1 7.5 Tf 40 28 Td (${latin((st.nombre||'')+' · Informe de presupuestos')}) Tj ET\n`+(()=>{const t='Página '+(i+1)+' de '+n;return `BT /F1 7.5 Tf ${(555-tw(t,7.5)).toFixed(1)} 28 Td (${latin(t)}) Tj ET\n`})());
  return buildPDF(fin,imgs)}
