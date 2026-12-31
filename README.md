@@ -1,8 +1,8 @@
-# HONORARIOS · Presupuestos de honorarios
+# HONORARIOS · Presupuestos y facturas de honorarios
 
-> **Aviso.** Esta aplicación se ha creado para uso personal de su autor y se publica tal cual, sin garantía de ningún tipo. Quien la utilice lo hace bajo su exclusiva responsabilidad. El autor no responde de los daños, pérdidas de datos o perjuicios derivados de su uso, ni de la exactitud de los documentos que genera, que debe revisar el técnico competente. Los textos legales que incluye son una propuesta orientativa y no sustituyen el asesoramiento jurídico.
+> **Aviso.** Esta aplicación se ha creado para uso personal de su autor y se publica tal cual, sin garantía de ningún tipo. Quien la utilice lo hace bajo su exclusiva responsabilidad. El autor no responde de los daños, pérdidas de datos o perjuicios derivados de su uso, ni de la exactitud de los documentos que genera, que debe revisar el técnico competente. Los textos legales que incluye son una propuesta orientativa y no sustituyen el asesoramiento jurídico. Las facturas que genera deben revisarse con el asesor fiscal antes de emitirse.
 
-PWA de escritorio (también funciona en móvil) para preparar **presupuestos de honorarios** de un estudio de arquitectura: conceptos con importe base y coeficientes de urgencia y complejidad, cálculo por horas o por módulo del colegio (PEM), condiciones y forma de pago desde catálogos, PDF listo para enviar, histórico de todos los presupuestos y estadísticas por tipo de trabajo y de cliente.
+PWA de escritorio (también funciona en móvil) para preparar **presupuestos de honorarios** de un estudio de arquitectura y, desde la versión 2.0, **facturarlos**: conceptos con importe base y coeficientes de urgencia y complejidad, cálculo por horas o por módulo del colegio (PEM), condiciones y forma de pago desde catálogos, PDF listo para enviar, facturas con numeración trimestral, seguimiento de cada expediente (facturado, cobrado, cerrado), histórico de todos los presupuestos y estadísticas por tipo de trabajo y de cliente.
 
 **Abrir la app:** https://chocarat.github.io/HONORARIOS/
 
@@ -13,22 +13,40 @@ PWA de escritorio (también funciona en móvil) para preparar **presupuestos de 
 - **Descuentos y suplidos:** porcentaje de descuento por línea (en rojo y en negativo en el PDF) y casilla de **suplido** para conceptos que no llevan IVA (por ejemplo, tasas).
 - **Honorarios por módulo del colegio (PEM):** bloque opcional, pensado para proyectos y dirección de obra. Usos con sus coeficientes, superficies, coeficiente de reducción y coeficiente adicional, gastos generales, beneficio industrial, IVA de obra, honorarios base y desglose por fases, que se puede pasar a conceptos.
 - **Condiciones y forma de pago:** se eligen de catálogos editables, se ajustan en cada presupuesto y se pueden añadir textos libres. La forma de pago se reparte por porcentajes sobre el total con IVA, con atajos 20/80, 30/70 y 50/50 y perfiles.
-- **Estados y cierre:** pendiente, aceptado, rechazado o anulado. **Cerrar** un presupuesto lo bloquea y conserva los valores con los que se calculó, de modo que cambiar los parámetros después no altera los ya entregados. Se puede reabrir.
+- **Estados y cierre:** pendiente, aceptado, rechazado o anulado. **Cerrar** un presupuesto lo bloquea y conserva los valores con los que se calculó, de modo que cambiar los parámetros después no altera los ya entregados. Se puede reabrir. Los hitos de pago avisan si no suman 100 %, y el aviso desaparece en cuanto se corrigen.
 - **Clientes:** se crean y se completan solos a partir de los presupuestos. Se pueden editar, clasificar por tipo (particular, empresa, administración, comunidad de propietarios, proveedor, colaborador, otros) y fusionar duplicados.
-- **Estadísticas:** estado de los presupuestos, tasa de aceptación, importe aceptado, medio y rechazado, presupuestos y honorarios por tipo de trabajo, tipo de cliente, evolución mensual y mejores clientes. Respetan los filtros de la lista. Incluyen una **comparativa por año** y una tabla de **honorarios aceptados por tipo y año**, siempre sin IVA.
-- **Filtros y atajos:** además de texto, estado, tipo, año y fechas, hay filtro por **origen** (actual o histórico antiguo) y atajos para el año en curso, el anterior, los últimos 12 meses o todo. Al abrir la app se muestra el año más reciente con datos. El listado filtrado se puede exportar a **CSV** y las estadísticas a un **informe PDF** (con o sin listado completo, con la columna de estado coloreada) (con punto y coma y codificación para Excel).
+- **Estadísticas:** estado de los presupuestos, tasa de aceptación, importe aceptado, medio y rechazado, presupuestos y honorarios por tipo de trabajo, tipo de cliente, evolución mensual y mejores clientes. Respetan los filtros de la lista. Incluyen una **comparativa por año**, una tabla de **honorarios aceptados por tipo y año** (siempre sin IVA) y una tarjeta de **seguimiento de los aceptados** con lo facturado, lo cobrado y lo pendiente.
+- **Filtros y atajos:** además de texto, estado, tipo, año y fechas, hay filtro por **origen** (actual o histórico antiguo) y atajos para el año en curso, el anterior, los últimos 12 meses o todo. Al abrir la app se muestra el año más reciente con datos. El listado filtrado se puede exportar a **CSV** (con punto y coma y codificación para Excel) y las estadísticas a un **informe PDF** (con o sin listado completo y con la columna de estado coloreada).
 - **Histórico antiguo:** se pueden cargar presupuestos de años anteriores (descripción, conceptos, condiciones y forma de pago). Se marcan como «histórico», están cerrados y son de consulta y estadística: su PDF ya se emitió en su día, así que la app no los regenera. Se pueden reabrir para corregir tipo, estado o datos.
 - **PDF:** logo y firma del estudio, descripción y condiciones justificadas, descuentos en rojo, forma de pago, cuenta de abono centrada, firma y espacio de aceptación, hoja de determinación del PEM si procede y pie con los datos del estudio. Márgenes de 2 cm. En la última página, al pie, un **texto legal** (protección de datos y alcance del presupuesto) en gris, editable en Ajustes.
+
+### Facturas (desde la v2.0)
+- **Facturar un presupuesto aceptado** con el botón 🧾 Facturar. Se elige qué facturar: los **conceptos** del presupuesto (con sus importes netos finales), uno o varios **hitos de pago**, un **porcentaje** de los honorarios (30 %, 100 %…) o un **importe libre**. El diálogo muestra lo ya facturado y lo que queda pendiente. Los suplidos van sin IVA.
+- **Borrador y emisión:** la factura nace como borrador, editable, con vista previa del PDF. El número se asigna **al emitir**. Al emitir se bloquea; para corregirla se crea una **factura rectificativa** (↩ Rectificar, con motivo). Para emitir hacen falta el NIF y el domicilio fiscal del emisor (Ajustes) y el NIF y el nombre del cliente.
+- **Numeración trimestral:** `27T1-001`, `27T1-002`… (año y trimestre de la fecha de la factura; la serie de rectificativas es `R27-001`). Si se emite con una fecha anterior a la última de su serie, la app lo avisa.
+- **IVA y retención** configurables por factura, con vencimiento a los días indicados (30 por defecto).
+- **PDF de la factura** con la cabecera del estudio, emisor y cliente, conceptos, suplidos, totales, expediente de origen (honorarios del presupuesto, facturado anteriormente, esta factura y pendiente) y forma de pago. Se guarda en la subcarpeta `Facturas`.
+- **Cobros:** se anotan con fecha, importe y nota. Cada factura está Pendiente, con Cobro parcial, Cobrada, Vencida o Sin dato.
+- **Listado de facturas** con búsqueda, año, trimestre y estado de cobro, y resumen por trimestres (base, IVA, retención, suplidos, total, pendiente de cobro y vencido).
+- **Excel para el asesor** (📊): un `.xlsx` del año con una hoja de **resumen por trimestres**, otra con todas las **facturas** (base, IVA, retención, suplidos, total, cobro y expediente) y otra con el **acumulado por cliente**.
+- **Facturas históricas:** se pueden importar las facturas de años anteriores (por ejemplo, las de 2026 anteriores a la app) como histórico para estadística y consulta. No son editables ni regenerables, y se enlazan con su presupuesto cuando es posible. Los datos fiscales de la factura prevalecen sobre los del presupuesto.
+
+### Seguimiento
+- **Fase del expediente.** Todo presupuesto aceptado nace **en curso**. Pasa solo a **cerrado** cuando está facturado al 100 % y cobrado al 100 %: una factura parcial o un cobro pendiente lo mantienen abierto. La fase se puede fijar a mano (en curso o cerrado) y entonces manda tu elección, por ejemplo si se emite una factura con conceptos fuera de presupuesto. Los presupuestos del histórico antiguo no tienen fase salvo que se la pongas.
+- **Pestaña Seguimiento** (entre Presupuestos y Facturas) para repasar de un vistazo y marcar con casillas:
+  - **Presupuestos aceptados:** una tarjeta por presupuesto con Facturado, Cobrado y Cerrado, y debajo sus facturas. Lo calculado a partir de las facturas aparece bloqueado; para lo facturado fuera de la app (el histórico del 2026, por ejemplo) hay un campo de **% facturado** y de **% cobrado** manual. Por defecto solo se muestran los que quedan por revisar; se puede incluir el histórico antiguo.
+  - **Cobro de facturas:** todas las emitidas, de la más antigua a la más reciente, con casilla **Pagada**, **fecha de pago**, nota de comprobante y la opción de adjuntar el **justificante** (se copia a la subcarpeta `Comprobantes`). Por defecto solo salen las pendientes, vencidas y sin dato.
+- **Estadísticas de seguimiento:** aceptados, % facturado, pendiente de facturar, cobrado y pendiente de cobro (con lo vencido), reparto por situación (sin facturar, parcial con su porcentaje, facturados del todo, cobrados, en curso, cerrados) y tabla de aceptados por facturar o cobrar. El informe PDF incluye una tabla equivalente.
 
 ## Cómo funciona
 ### Sin servidor
 No hay cuenta ni servidor propio. La app se descarga desde GitHub Pages y todos los datos se guardan en el navegador del dispositivo (IndexedDB). Los datos son de ese dispositivo y ese navegador: para pasarlos a otro equipo hay que exportarlos e importarlos, o usar la carpeta de guardado.
 ### Carpeta de guardado
-En Chrome o Edge de escritorio se puede elegir una carpeta (por ejemplo, la de presupuestos en OneDrive). Los PDF se guardan en ella con la referencia como nombre (`AAAAMMDD_TIP_PET.pdf`), opcionalmente en una subcarpeta `PDF`. Si el navegador no permite elegir carpeta, los PDF se descargan.
+En Chrome o Edge de escritorio se puede elegir una carpeta (por ejemplo, la de presupuestos en OneDrive). Los PDF de presupuestos se guardan en ella con la referencia como nombre (`AAAAMMDD_TIP_PET.pdf`), opcionalmente en una subcarpeta `PDF`. Además se usan las subcarpetas `Facturas` (PDF de facturas y Excel del asesor), `Informes` (informes de estadísticas) y `Comprobantes` (justificantes de cobro). Cada archivo se guarda y se comprueba su tamaño; si la escritura falla o queda incompleta, la app avisa y descarga una copia. Si el navegador no permite elegir carpeta, los archivos se descargan.
 ### Copias de seguridad
 **Exportar JSON** (en Ajustes) genera `honorarios-backup-AAAA-MM-DD_HHMM.json`. Con carpeta elegida, `honorarios-autocopia.json` se actualiza sola al guardar cada PDF y cada 10 minutos de uso. **Importar** admite una copia propia o un histórico en JSON.
 ### Ajustes
-Estudio (nombre, contacto, firmante, localidad, cuenta de abono, color del PDF, logo y firma), técnico, valores por defecto (IVA, U, C), costes por hora y unitarios, módulo del colegio por año (Ia y Cp), usos y coeficientes, reparto por fases, tipos de trabajo, condiciones, perfiles de forma de pago, tipos de cliente y textos legales.
+Estudio (nombre, NIF y domicilio fiscal, contacto, firmante, localidad, cuenta de abono, color del PDF, logo y firma), técnico, valores por defecto (IVA, U, C), costes por hora y unitarios, módulo del colegio por año (Ia y Cp), usos y coeficientes, reparto por fases, tipos de trabajo, condiciones, perfiles de forma de pago, tipos de cliente y textos legales.
 
 ## Instalación
 En Chrome o Edge, abre la dirección y pulsa **Instalar** en la barra de direcciones (ordenador) o **Añadir a pantalla de inicio** (móvil). Para cambiar el icono hay que desinstalar y volver a instalar la app, tras hacer una copia de seguridad.
@@ -42,8 +60,20 @@ En Chrome o Edge, abre la dirección y pulsa **Instalar** en la barra de direcci
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Iconos |
 
 ## Historial de versiones
+### v2.0.0 (31/12/2026)
+- **Facturas:** facturación total o parcial desde un presupuesto aceptado, por conceptos, hitos de pago, porcentaje o importe libre. Borrador con vista previa, emisión con número trimestral (`27T1-001`), bloqueo al emitir y rectificativas con motivo. IVA, retención, suplidos y vencimiento por factura. PDF de la factura con el estado del expediente. Resumen por trimestres y filtros por año, trimestre y cobro.
+- **Cobros:** registro de cobros con fecha, importe y nota; estados Pendiente, Cobro parcial, Cobrada, Vencida y Sin dato.
+- **Excel para el asesor:** resumen por trimestres, facturas y acumulado por cliente.
+- **Facturas históricas:** importación de las facturas anteriores como histórico estadístico, enlazadas con su presupuesto cuando es posible.
+- **Seguimiento:** nueva pestaña con casillas para revisar los presupuestos aceptados (facturado, cobrado, cerrado, con porcentajes manuales) y el cobro de las facturas (pagada, fecha de pago, nota y justificante opcional). Los aceptados nacen en curso y se cierran solos al estar facturados y cobrados al 100 %; la fase se puede fijar a mano.
+- **Estadísticas:** tarjeta de seguimiento de los aceptados (facturado, cobrado y pendiente, reparto por situación y lista de aceptados por facturar o cobrar), también en el informe PDF.
+- **PDF de la factura compatible con Acrobat** y logo alineado con el título de «FACTURA».
+- **Guardado en carpeta verificado:** se comprueba el tamaño del archivo escrito y, si falla, se descarga una copia.
+- **Avisos de hitos de pago** que se recalculan: desaparecen al corregir el reparto.
+- Nuevas subcarpetas `Facturas` y `Comprobantes` en la carpeta de guardado.
+
 ### v1.2.0 (30/12/2026)
-- **Informe PDF** desde Estadísticas: portada, resumen del periodo, evolución por meses, comparativa por años, honorarios por tipo y año, gráfico de barras de presupuestos por tipo de trabajo (aceptados, rechazados y pendientes), tipos y clientes y, opcionalmente, listado completo. Respeta los filtros activos y se guarda en la subcarpeta `Informes` de la carpeta de intercambio, o se descarga si no hay carpeta.
+- **Informe PDF** desde Estadísticas: portada, resumen del periodo, evolución por meses, comparativa por años, honorarios por tipo y año, gráfico de barras de presupuestos por tipo de trabajo (aceptados, rechazados y pendientes), tipos y clientes y, opcionalmente, listado completo. Respeta los filtros activos y se guarda en la subcarpeta `Informes` de la carpeta de guardado, o se descarga si no hay carpeta.
 - La comparativa por años muestra el porcentaje de aceptación sobre el total y sobre los presupuestos decididos.
 
 ### v1.1.0 (30/12/2026)
