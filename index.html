@@ -722,9 +722,9 @@ let SG={m:'pres',anio:'',q:'',ver:'pend',antiguo:false,cob:'pte'};
 const fById=id=>S.fact.find(x=>x.id===id),pById=id=>S.pres.find(x=>x.id===id);
 function sgCerrar(id,on){const p=pById(id);p.fase=on?'CERRADO':'EN CURSO';save();render()}
 const clamp01=v=>{const n=pnum(String(v));return Math.max(0,Math.min(100,isN(n)?n:0))};
-function sgFactPct(id,v){const p=pById(id),n=clamp01(v);p.factPct=n;p.factMan=n>=100;if(n<=0){p.cobPct=0;p.cobMan=false}save();render()}
+function sgFactPct(id,v){const p=pById(id),n=clamp01(v);p.hm=null;p.factPct=n;p.factMan=n>=100;if(n<=0){p.cobPct=0;p.cobMan=false}save();render()}
 function sgFactMan(id,on){sgFactPct(id,on?100:0)}
-function sgCobPct(id,v){const p=pById(id),n=clamp01(v);p.cobPct=n;p.cobMan=n>=100;save();render()}
+function sgCobPct(id,v){const p=pById(id),n=clamp01(v);p.hm=null;p.cobPct=n;p.cobMan=n>=100;save();render()}
 function sgCobMan(id,on){sgCobPct(id,on?100:0)}
 function manCtl(p,s){const mf=manF(p),mc=manC(p),inv=s.fs.length,pc=(k,v,fn,t)=>`<input type="number" class="pcn" min="0" max="100" step="5" value="${v?+v.toFixed(1):''}" placeholder="%" title="${t}" onchange="${fn}('${p.id}',this.value)">`;
  let h=`<label><input type="checkbox" ${s.fact==='total'?'checked':''} ${s.auto?'disabled':''} onchange="sgFactMan('${p.id}',this.checked)"> Facturado${s.fact==='parcial'&&!s.man?' ('+fE(s.pf*100,0)+' %)':''}</label>`;
@@ -772,11 +772,22 @@ function sgCobros(){const E=S.fact.filter(f=>f.estado!=='BORRADOR'),anios=[...ne
 
 function sgInfo(p,s){const d=String(p.descripcion||'').replace(/\s+/g,' ').trim(),em=String(p.emplazamiento||'').replace(/\s+/g,' ').trim();
  return `<div class="sgd"><b>${esc(p.tipo||'')}</b>${p.fecha?' · '+fF(p.fecha):''}${em?' · 📍 '+esc(em):''}${d?`<div class="sgx" title="${esc(d)}">${esc(d)}</div>`:''}<div>Honorarios ${fEu(s.T.base)} · facturado <b>${fEu(s.fac)}</b> (${fE(s.pf*100,0)} %) · pendiente de facturar ${fEu(s.pend)}${s.tot>0||s.man?` · cobrado <b>${s.cobE==='sd'?'sin dato':fEu(s.cob)+' de '+fEu(s.tot)}</b>`:''}</div></div>`}
-function sgHitos(p,s){const pg=(p.pagos||[]).filter(h=>isN(h.pct)||h.importe),T=s.T,con=totales(p).con;if(!pg.length)return '';
- const facC=r2(con*Math.min(1,s.pf)),cf=s.tot>0?Math.min(1,s.cob/s.tot):0,cobC=r2(facC*cf);let acum=0;
- const rows=pg.map(h=>{const imp=r2(pagoImp(p,h)),ant=acum;acum=r2(acum+imp);const st=(v)=>v>=acum-0.5?'✔':(v>ant+0.5?'◐':'—');
-  return `<tr><td>${esc(h.hito||'')}</td><td class="n">${isN(h.pct)?fE(h.pct,1)+' %':''}</td><td class="n">${fEu(imp)}</td><td style="text-align:center" title="Facturado según importes acumulados">${st(facC)}</td><td style="text-align:center" title="Cobrado según importes acumulados">${st(cobC)}</td></tr>`}).join('');
- return `<details class="sgdt" data-id="${p.id}" ${SG.op&&SG.op[p.id]?'open':''} ontoggle="SG.op=SG.op||{};SG.op[this.dataset.id]=this.open"><summary>Hitos de pago (${pg.length})</summary><table class="lst" style="margin-top:4px"><tr><th>Hito</th><th class="n">%</th><th class="n">Importe con IVA</th><th>Fact.</th><th>Cobr.</th></tr>${rows}</table><p class="mut" style="margin:3px 0 0">✔ completo · ◐ en parte · — pendiente. Orientativo: se calcula con los importes acumulados facturados y cobrados.</p></details>`}
+function hitosL(p){const o=[];(p.pagos||[]).forEach((h,i)=>{if(isN(h.pct)||h.importe)o.push({h,i,imp:r2(pagoImp(p,h))})});return o}
+function hitosAuto(p,s){const L=hitosL(p),con=totales(p).con,facC=r2(con*Math.min(1,s.pf)),cf=s.tot>0?Math.min(1,s.cob/s.tot):0,cobC=r2(facC*cf);let acum=0;
+ return L.map(x=>{const ant=acum;acum=r2(acum+x.imp);const st=v=>v>=acum-0.5?2:(v>ant+0.5?1:0);return Object.assign({},x,{f:st(facC),c:st(cobC)})})}
+function sgHitos(p,s){const A=hitosAuto(p,s);if(!A.length)return '';const man=!s.fs.length,hm=p.hm||null,g=['—','◐','✔'];
+ const rows=A.map(x=>{const q=hm?(hm[x.i]||{f:0,c:0}):null,fv=q?(q.f?2:0):x.f,cv=q?(q.c?2:0):x.c;
+  const cell=(k,v)=>man?`<input type="checkbox" style="width:18px;height:18px" ${v===2?'checked':''} onchange="sgHito('${p.id}',${x.i},'${k}',this.checked)">${v===1?' ◐':''}`:g[v];
+  return `<tr><td>${esc(x.h.hito||'')}</td><td class="n">${isN(x.h.pct)?fE(x.h.pct,1)+' %':''}</td><td class="n">${fEu(x.imp)}</td><td style="text-align:center">${cell('f',fv)}</td><td style="text-align:center">${cell('c',cv)}</td></tr>`}).join('');
+ return `<details class="sgdt" data-id="${p.id}" ${SG.op&&SG.op[p.id]?'open':''} ontoggle="SG.op=SG.op||{};SG.op[this.dataset.id]=this.open"><summary>Hitos de pago (${A.length})</summary><table class="lst" style="margin-top:4px"><tr><th>Hito</th><th class="n">%</th><th class="n">Importe con IVA</th><th>Facturado</th><th>Cobrado</th></tr>${rows}</table><p class="mut" style="margin:3px 0 0">${man?'Marca cada hito como facturado y/o cobrado; el % facturado y cobrado del expediente se calcula con ellos. Cobrado implica facturado.':'Este presupuesto tiene facturas enlazadas: el estado de los hitos es orientativo (✔ completo · ◐ en parte · — pendiente), según los importes acumulados facturados y cobrados.'}</p></details>`}
+function sgHito(id,i,k,on){const p=pById(id),s=seg(p),A=hitosAuto(p,s);
+ if(!p.hm){p.hm={};A.forEach(x=>{p.hm[x.i]={f:x.f===2?1:0,c:x.c===2?1:0}})}
+ const h=p.hm[i]=p.hm[i]||{f:0,c:0};
+ if(k==='f'){h.f=on?1:0;if(!on)h.c=0}else{h.c=on?1:0;if(on)h.f=1}
+ let tot=0,fa=0,co=0;A.forEach(x=>{const q=p.hm[x.i]||{};tot+=x.imp;if(q.f)fa+=x.imp;if(q.c)co+=x.imp});
+ p.factPct=tot?r2(fa/tot*100):0;p.factMan=p.factPct>=100;p.cobPct=fa?r2(co/fa*100):0;p.cobMan=p.cobPct>=100;
+ if(p.factPct<=0){p.cobPct=0;p.cobMan=false}
+ save();render()}
 
 /* ===== ajustes ===== */
 const NEWROW={'unit':{n:'',v:0,u:'ud'},'anios':{anio:new Date().getFullYear(),Ia:2,Cp:0},'fases':{fase:'',pct:0},'usos':{uso:'',UT:1,Q:1,P:1},'tipos':{id:'',tipo:'',familia:'',pago:'50/50',activo:true},'cond':{familia:'GENERAL',texto:''},'pagos':{perfil:'',desc:'',orden:1,hito:'',pct:0}};
