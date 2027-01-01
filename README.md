@@ -38,6 +38,13 @@ PWA de escritorio (también funciona en móvil) para preparar **presupuestos de 
   - **Cobro de facturas:** todas las emitidas, de la más antigua a la más reciente, con casilla **Pagada**, **fecha de pago**, nota de comprobante y la opción de adjuntar el **justificante** (se copia a la subcarpeta `Comprobantes`). Por defecto solo salen las pendientes, vencidas y sin dato.
 - **Estadísticas de seguimiento:** aceptados, % facturado, pendiente de facturar, cobrado y pendiente de cobro (con lo vencido), reparto por situación (sin facturar, parcial con su porcentaje, facturados del todo, cobrados, en curso, cerrados) y tabla de aceptados por facturar o cobrar. El informe PDF incluye una tabla equivalente.
 
+### Participación y colaboradores (desde la v2.1)
+- **Porcentaje de participación** en cada presupuesto (tarjeta «Participación y colaborador», junto al panel de trabajo; no sale en el PDF). El **total del presupuesto no cambia** y es el que se entrega al cliente. Con el 100 % (o en blanco) todo funciona como antes.
+- **Colaborador:** se elige entre los clientes (los de tipo COLABORADOR salen primero) o se crea con «+ Nuevo colaborador».
+- **Dos formas de facturar:** *facturo solo mi parte, al colaborador* (el asistente de facturación propone los importes al porcentaje, el cliente de la factura es el colaborador y el seguimiento cuenta tu parte como el 100 %) o *facturo el 100 % al cliente y el colaborador me factura su parte* (facturas por el total; la tarjeta recoge nº, fecha e importe de la factura del colaborador y si ya está pagada, y en el listado aparece la marca «colab. pendiente»).
+- **Estadísticas y listado:** el filtro **Importes** cambia entre los totales del presupuesto y **mi participación**, y afecta a los indicadores, gráficos, comparativas e informe PDF. El listado marca con su porcentaje los presupuestos compartidos y el CSV añade participación, importe participado, colaborador y forma de facturación.
+- En las facturas «solo mi parte», el cuadro del expediente indica la participación y los honorarios que corresponden.
+
 ## Cómo funciona
 ### Sin servidor
 No hay cuenta ni servidor propio. La app se descarga desde GitHub Pages y todos los datos se guardan en el navegador del dispositivo (IndexedDB). Los datos son de ese dispositivo y ese navegador: para pasarlos a otro equipo hay que exportarlos e importarlos, o usar la carpeta de guardado.
